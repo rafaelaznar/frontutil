@@ -1,7 +1,7 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { TablonService } from '../../service/tablon';
-import { ITablon } from '../../model/tablon';
+import { TablonService } from '../../../../service/tablon';
+import { ITablon } from '../../../../model/tablon';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UnroutedAdminView } from "../unrouted-admin-view/unrouted-admin-view";
 

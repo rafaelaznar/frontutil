@@ -1,8 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TablonService } from '../../service/tablon';
-import { ITablon } from '../../model/tablon';
+import { TablonService } from '../../../../service/tablon';
+import { ITablon } from '../../../../model/tablon';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({

@@ -1,5 +1,5 @@
 import { Component, Input } from '@angular/core';
-import { ITablon } from '../../model/tablon';
+import { ITablon } from '../../../../model/tablon';
 
 @Component({
   selector: 'app-unrouted-admin-view',

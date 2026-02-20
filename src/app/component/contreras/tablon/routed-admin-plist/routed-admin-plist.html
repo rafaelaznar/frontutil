@@ -87,6 +87,19 @@
               <a [routerLink]="['/tablon/edit', oTablon.id]" class="btn btn-outline-secondary">
                 <i class="bi bi-pencil-square"></i>
               </a>
+              <button
+                type="button"
+                class="btn btn-outline-success"
+                (click)="togglePublicacion(oTablon)"
+                [disabled]="publishingId !== null"
+                [title]="oTablon.publico ? 'Hacer privado' : 'Hacer público'"
+              >
+                @if (publishingId === oTablon.id) {
+                  <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                } @else {
+                  <i [class]="oTablon.publico ? 'bi bi-lock' : 'bi bi-megaphone'"></i>
+                }
+              </button>
               <a [routerLink]="['/tablon/remove', oTablon.id]" class="btn btn-outline-danger">
                 <i class="bi bi-trash"></i>
               </a>

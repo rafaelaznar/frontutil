@@ -1,6 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ITablon } from '../../model/tablon';
+import { ITablon } from '../../../../model/tablon';
 import { TrimPipe } from "../../../../pipe/trim-pipe";
 import { DatetimePipe } from "../../../../pipe/datetime-pipe";
 

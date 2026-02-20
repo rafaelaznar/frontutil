@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { serverURL } from '../../../environment/environment';
+import { serverURL } from '../environment/environment';
 import { IPage } from '../model/plist';
 import { ITablon } from '../model/tablon';
 import { Observable, catchError, throwError } from 'rxjs';

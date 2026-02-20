@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { ITablon } from '../../model/tablon';
-import { TablonService } from '../../service/tablon';
+import { ITablon } from '../../../../model/tablon';
+import { TablonService } from '../../../../service/tablon';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { UnroutedUserView } from "../unrouted-user-view/unrouted-user-view";

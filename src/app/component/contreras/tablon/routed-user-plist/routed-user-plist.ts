@@ -1,9 +1,9 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { Router } from '@angular/router';
-import { IPage } from '../../model/plist';
-import { ITablon } from '../../model/tablon';
-import { TablonService } from '../../service/tablon';
+import { IPage } from '../../../../model/plist';
+import { ITablon } from '../../../../model/tablon';
+import { TablonService } from '../../../../service/tablon';
 import { Paginacion } from "../../../shared/paginacion/paginacion";
 import { UnroutedUserView2 } from "../unrouted-user-view2/unrouted-user-view2";
 import { SessionService } from '../../../../service/session.service';
