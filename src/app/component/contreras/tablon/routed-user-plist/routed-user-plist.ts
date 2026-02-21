@@ -48,7 +48,6 @@ export class RoutedUserPlist {
     if (this.isAdmin) {
       this.oTablonService.getPage(this.numPage, this.numRpp, 'fechaCreacion', 'desc').subscribe({
         next: (data: IPage<ITablon>) => {
-          console.log('Respuesta backend getPage (admin en tablon):', data);
           this.oPage = data;
           if (this.numPage > 0 && this.numPage >= data.totalPages) {
             this.numPage = data.totalPages - 1;
@@ -62,7 +61,6 @@ export class RoutedUserPlist {
     } else {
       this.oTablonService.getPublicPage(this.numPage, this.numRpp, 'fechaCreacion', 'desc').subscribe({
         next: (data: IPage<ITablon>) => {
-          console.log('Respuesta backend getPublicPage:', data);
           const filteredContent = data.content.filter(post => post.publico === true);
           this.oPage = {
             ...data,

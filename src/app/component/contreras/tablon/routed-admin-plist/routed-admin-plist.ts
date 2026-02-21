@@ -142,7 +142,6 @@ export class RoutedAdminPlist {
   getPage() {
     this.oTablonService.getPage(this.numPage, this.numRpp).subscribe({
       next: (data: IPage<ITablon>) => {
-        console.log('Respuesta backend getPage (admin):', data);
         this.oPage = data;
         this.postsFiltrados = [];
         if (this.numPage > 0 && this.numPage >= data.totalPages) {
