@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
-import { IPage } from '../../model/plist';
-import { ITablon } from '../../model/tablon';
-import { TablonService } from '../../service/tablon';
+import { IPage } from '../../../../model/plist';
+import { ITablon } from '../../../../model/tablon';
+import { TablonService } from '../../../../service/tablon';
 import { Paginacion } from "../../../shared/paginacion/paginacion";
 import { BotoneraRpp } from "../../../shared/botonera-rpp/botonera-rpp";
 import { DatetimePipe } from "../../../../pipe/datetime-pipe";
@@ -62,6 +62,7 @@ export class RoutedAdminPlist {
   numPage: number = 0;
   numRpp: number = 5;
   numRellenar: number = 10;
+  publishingId: number | null = null;
   
   // Borrar todos los posts
   borrarTodos() {
@@ -76,6 +77,34 @@ export class RoutedAdminPlist {
         },
       });
     }
+  }
+
+  togglePublicacion(post: ITablon) {
+    if (this.publishingId !== null) {
+      return;
+    }
+
+    this.publishingId = post.id;
+    const nuevoEstado = !post.publico;
+    const payload: Partial<ITablon> = {
+      id: post.id,
+      titulo: post.titulo,
+      contenido: post.contenido,
+      etiquetas: post.etiquetas,
+      publico: nuevoEstado,
+    };
+
+    this.oTablonService.update(payload).subscribe({
+      next: () => {
+        this.publishingId = null;
+        this.getPage();
+      },
+      error: (error: HttpErrorResponse) => {
+        this.publishingId = null;
+        alert('Error al cambiar visibilidad del post');
+        console.error(error);
+      },
+    });
   }
 
   // Rellenar con posts
@@ -113,7 +142,6 @@ export class RoutedAdminPlist {
   getPage() {
     this.oTablonService.getPage(this.numPage, this.numRpp).subscribe({
       next: (data: IPage<ITablon>) => {
-        console.log('Respuesta backend getPage (admin):', data);
         this.oPage = data;
         this.postsFiltrados = [];
         if (this.numPage > 0 && this.numPage >= data.totalPages) {

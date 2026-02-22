@@ -1,8 +1,8 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TablonService } from '../../service/tablon';
-import { ITablon } from '../../model/tablon';
+import { TablonService } from '../../../../service/tablon';
+import { ITablon } from '../../../../model/tablon';
 import { HttpErrorResponse } from '@angular/common/http';
 
 @Component({
@@ -57,7 +57,6 @@ export class RoutedAdminEdit implements OnInit {
                 Validators.required,
                 Validators.minLength(10)]],
             etiquetas: ['', [Validators.maxLength(100)]],
-            publico: [false],
         });
     }
 
@@ -69,7 +68,6 @@ export class RoutedAdminEdit implements OnInit {
                     titulo: tablon.titulo,
                     contenido: tablon.contenido,
                     etiquetas: tablon.etiquetas,
-                    publico: tablon.publico,
                 });
                 this.loading = false;
             },
@@ -93,7 +91,7 @@ export class RoutedAdminEdit implements OnInit {
             titulo: this.tablonForm.value.titulo,
             contenido: this.tablonForm.value.contenido,
             etiquetas: this.tablonForm.value.etiquetas,
-            publico: this.tablonForm.value.publico
+            publico: this.originalTablon?.publico ?? false
         };
 
         this.tablonService.update(payload).subscribe({
@@ -120,9 +118,5 @@ export class RoutedAdminEdit implements OnInit {
 
     get etiquetas() {
         return this.tablonForm.get('etiquetas');
-    }
-
-    get publico() {
-        return this.tablonForm.get('publico');
     }
 }
